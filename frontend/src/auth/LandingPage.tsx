@@ -5,9 +5,11 @@ import {
   Vote,
   MessageSquare,
   BarChart3,
-  Mail,
-  Users,
   Award,
+  Users,
+  Utensils,
+  Clock,
+  History,
 } from "lucide-react";
 import "../Styles/LandingPage.css";
 
@@ -17,74 +19,57 @@ interface Feature {
   description: string;
 }
 
-const SmartMessLanding: React.FC = () => {
+const StudentLanding: React.FC = () => {
+
   const features: Feature[] = [
     {
-      icon: <Calendar size={28} />,
-      title: "Advanced Food Booking",
+      icon: <Utensils size={28} />,
+      title: "Today's Menu",
       description:
-        "Pre-book meals with daily menu visibility and guest booking options.",
+        "View daily menu for Tiffin, Meals, Snacks and Dinner.",
+    },
+    {
+      icon: <Calendar size={28} />,
+      title: "Book Tomorrow's Food",
+      description:
+        "Advance booking system to reserve meals before deadline.",
     },
     {
       icon: <Wallet size={28} />,
-      title: "Wallet-Based Payments",
+      title: "Wallet Balance",
       description:
-        "Automated deductions with real-time wallet balance tracking.",
+        "Check wallet balance and automatic payment deductions.",
+    },
+    {
+      icon: <History size={28} />,
+      title: "Booking History",
+      description:
+        "View your previous meal bookings and transactions.",
     },
     {
       icon: <Vote size={28} />,
-      title: "Poll-Based Menu Planning",
+      title: "Vote for Special Menu",
       description:
-        "Students vote for special menus with attendance-based weighting.",
+        "Participate in festival and special day menu voting.",
     },
     {
       icon: <MessageSquare size={28} />,
-      title: "Structured Feedback",
+      title: "Give Feedback",
       description:
-        "Collect meal-wise feedback to improve food quality and service.",
-    },
-    {
-      icon: <BarChart3 size={28} />,
-      title: "Analytics Dashboard",
-      description:
-        "Daily, weekly and monthly attendance analytics with charts.",
-    },
-    {
-      icon: <Mail size={28} />,
-      title: "Smart Alerts",
-      description:
-        "Automatic alerts to reduce food wastage and optimize planning.",
-    },
-    {
-      icon: <Award size={28} />,
-      title: "Reward System",
-      description:
-        "Attendance-based badges and poll influence privileges.",
+        "Provide meal-wise feedback to improve food quality.",
     },
     {
       icon: <Users size={28} />,
       title: "Guest Booking",
       description:
-        "Easy booking for parents and campus visitors.",
+        "Book food for parents or visitors easily.",
     },
-  ];
-
-  const objectives = [
-    "Provide advanced food booking system",
-    "Reduce food wastage",
-    "Automate wallet-based payments",
-    "Enable student participation in menu planning",
-    "Collect structured feedback",
-    "Provide analytical reports",
-  ];
-
-  const futureScope = [
-    "AI-based food recommendations",
-    "QR-based mess entry",
-    "Push notifications",
-    "Online payment gateway integration",
-    "Multi-hostel support",
-    "ML-based feedback analysis",
+    {
+      icon: <Award size={28} />,
+      title: "Your Badges",
+      description:
+        "Track attendance badges and voting privileges.",
+    },
   ];
 
   return (
@@ -94,12 +79,12 @@ const SmartMessLanding: React.FC = () => {
       <header className="header">
         <div className="container header-content">
           <div>
-            <h1>Smart Mess Management System</h1>
-            <p>Department of Computer Science & Engineering</p>
+            <h1>Welcome, Student 👋</h1>
+            <p>Smart Mess Management System</p>
           </div>
           <div className="text-right">
-            <p className="bold">RGUKT R.K. Valley</p>
-            <p>NAAC B+ Accredited</p>
+            <p className="bold">Wallet Balance: ₹1200</p>
+            <p>Attendance Badge: Silver 🥈</p>
           </div>
         </div>
       </header>
@@ -107,34 +92,21 @@ const SmartMessLanding: React.FC = () => {
       {/* HERO */}
       <section className="hero">
         <div className="container hero-content">
-          <h2>Smart Mess Management System</h2>
+          <h2>Book Your Meals Easily</h2>
           <p>
-            Digitizing mess operations with booking, payments,
-            analytics and intelligent decision making.
+            Manage bookings, vote for menus, track wallet, and give feedback — all in one place.
           </p>
           <div className="hero-buttons">
-            <button className="btn-primary">Request Demo</button>
-            <button className="btn-outline">View Documentation</button>
+            <button className="btn-primary">Book Now</button>
+            <button className="btn-outline">View Menu</button>
           </div>
         </div>
       </section>
 
-      {/* OBJECTIVES */}
+      {/* QUICK ACTIONS */}
       <section className="section">
         <div className="container">
-          <h2>Objectives</h2>
-          <ul className="list">
-            {objectives.map((obj, index) => (
-              <li key={index}>{obj}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* FEATURES */}
-      <section className="section gray">
-        <div className="container">
-          <h2>Key Features</h2>
+          <h2>Quick Actions</h2>
           <div className="grid">
             {features.map((feature, index) => (
               <div key={index} className="card">
@@ -147,16 +119,25 @@ const SmartMessLanding: React.FC = () => {
         </div>
       </section>
 
-      {/* FUTURE SCOPE */}
+      {/* UPCOMING SPECIAL MENU */}
+      <section className="section gray">
+        <div className="container">
+          <h2>Upcoming Special Menu 🎉</h2>
+          <div className="card">
+            <h3>Festival Special - Ugadi Special Meals</h3>
+            <p>Vote before: 10:00 PM Today</p>
+            <button className="btn-primary">Vote Now</button>
+          </div>
+        </div>
+      </section>
+
+      {/* FEEDBACK REMINDER */}
       <section className="section">
         <div className="container">
-          <h2>Future Scope</h2>
-          <div className="grid-small">
-            {futureScope.map((item, index) => (
-              <div key={index} className="small-card">
-                {item}
-              </div>
-            ))}
+          <h2>Feedback Reminder</h2>
+          <div className="card">
+            <p>You didn’t book Dinner yesterday. Tell us why!</p>
+            <button className="btn-outline">Give Feedback</button>
           </div>
         </div>
       </section>
@@ -166,12 +147,10 @@ const SmartMessLanding: React.FC = () => {
         <div className="container footer-content">
           <div>
             <h4>Smart Mess Management System</h4>
-            <p>Department of CSE</p>
-            <p>RGUKT R.K. Valley</p>
+            <p>Student Portal</p>
           </div>
           <div>
-            <p>Email: cse@rguktrkv.ac.in</p>
-            <p>Phone: +91-8562-222222</p>
+            <p>Need Help? Contact Mess Admin</p>
           </div>
         </div>
       </footer>
@@ -180,4 +159,4 @@ const SmartMessLanding: React.FC = () => {
   );
 };
 
-export default SmartMessLanding;
+export default StudentLanding;
